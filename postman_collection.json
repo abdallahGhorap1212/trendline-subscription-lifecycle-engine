@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "Subscription Management API",
+    "_postman_id": "e4b889af-4a3e-4b47-9166-0f4b44a4c9d4",
+    "description": "Collection for testing subscription, plan, and payment endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Plans",
+      "item": [
+        {
+          "name": "List Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/plans",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "plans"]
+            }
+          }
+        },
+        {
+          "name": "Create Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Starter Plan\",\n  \"description\": \"Monthly plan for new customers.\",\n  \"trial_days\": 14,\n  \"prices\": [\n    {\n      \"billing_cycle\": \"monthly\",\n      \"currency\": \"USD\",\n      \"amount_cents\": 1000\n    },\n    {\n      \"billing_cycle\": \"yearly\",\n      \"currency\": \"USD\",\n      \"amount_cents\": 10000\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/plans",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "plans"]
+            }
+          }
+        },
+        {
+          "name": "Get Plan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/plans/:planId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "plans", ":planId"]
+            }
+          }
+        },
+        {
+          "name": "Update Plan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Starter Plan Updated\",\n  \"description\": \"Updated description.\",\n  \"trial_days\": 7,\n  \"prices\": [\n    {\n      \"billing_cycle\": \"monthly\",\n      \"currency\": \"USD\",\n      \"amount_cents\": 1200\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/plans/:planId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "plans", ":planId"]
+            }
+          }
+        },
+        {
+          "name": "Delete Plan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/plans/:planId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "plans", ":planId"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "List Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/subscriptions?user_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "subscriptions"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"plan_id\": 1,\n  \"plan_price_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/subscriptions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "subscriptions"]
+            }
+          }
+        },
+        {
+          "name": "Get Subscription",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/subscriptions/:subscriptionId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "subscriptions", ":subscriptionId"]
+            }
+          }
+        },
+        {
+          "name": "Update Subscription Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/subscriptions/:subscriptionId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "subscriptions", ":subscriptionId"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/subscriptions/:subscriptionId",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "subscriptions", ":subscriptionId"]
+            }
+          }
+        },
+        {
+          "name": "Record Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"success\",\n  \"amount_cents\": 1000,\n  \"currency\": \"USD\",\n  \"message\": \"Monthly payment succeeded.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/subscriptions/:subscriptionId/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "subscriptions", ":subscriptionId", "payments"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
